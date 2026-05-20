@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel - Destin Trainer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body class="interior page-panel">
+
+<header id="main-header">
+    <div class="header-inner header-panel">
+        <a href="index.html" class="logo-link">
+            <img src="img/logo.png" class="logo-header" alt="Destin Trainer">
+        </a>
+        <div class="panel-header-info">
+            <span id="userEmail" class="user-email"></span>
+            <button id="btnLogout" class="btn-logout">Cerrar sesión</button>
+        </div>
+    </div>
+</header>
+
+<section class="panel-section">
+
+    <!-- Pestañas solo en móvil -->
+    <div class="panel-tabs">
+        <button class="tab-btn activo" data-tab="reservas">📋 Reservas</button>
+        <button class="tab-btn" data-tab="clientes">👥 Clientes</button>
+        <button class="tab-btn" data-tab="resenas">⭐ Reseñas</button>
+    </div>
+
+    <div class="panel-layout">
+
+        <!-- Sidebar solo en PC -->
+        <aside class="panel-sidebar">
+            <div class="sidebar-titulo">
+                <span>Panel de Gestión</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="sidebar-btn activo" data-tab="reservas">
+                    <span>📋</span><span>Reservas</span>
+                </button>
+                <button class="sidebar-btn" data-tab="clientes">
+                    <span>👥</span><span>Clientes</span>
+                </button>
+                <button class="sidebar-btn" data-tab="resenas">
+                    <span>⭐</span><span>Reseñas</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Contenido principal -->
+        <div class="panel-content">
+
+            <!-- SECCIÓN RESERVAS -->
+            <div id="seccionReservas">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-num" id="totalReservas">0</span>
+                        <span class="stat-label">Total reservas</span>
+                    </div>
+                    <div class="stat-card stat-pendiente">
+                        <span class="stat-num" id="totalPendientes">0</span>
+                        <span class="stat-label">Pendientes</span>
+                    </div>
+                    <div class="stat-card stat-confirmada">
+                        <span class="stat-num" id="totalConfirmadas">0</span>
+                        <span class="stat-label">Confirmadas</span>
+                    </div>
+                    <div class="stat-card stat-cancelada">
+                        <span class="stat-num" id="totalCanceladas">0</span>
+                        <span class="stat-label">Canceladas</span>
+                    </div>
+                </div>
+
+
+                <!-- FORMULARIO AÑADIR RESERVA -->
+                <div id="formReservaContainer" style="display:none; background:#111; border:1px solid #333; border-radius:12px; padding:24px; max-width:600px; margin:0 auto 24px;">
+                    <h3 style="color:var(--gold); margin-bottom:16px;">Nueva reserva manual</h3>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                        <div>
+                            <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Nombre *</label>
+                            <input type="text" id="resNombre" placeholder="Nombre completo" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;" />
+                        </div>
+                        <div>
+                            <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Teléfono *</label>
+                            <input type="tel" id="resTelefono" placeholder="+34 600 000 000" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;" />
+                        </div>
+                        <div>
+                            <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Email</label>
+                            <input type="text" id="resEmail" placeholder="email@gmail.com" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;" />
+                        </div>
+                        <div>
+                            <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Servicio *</label>
+                            <select id="resServicio" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;">
+                                <option value="">Selecciona...</option>
+                                <option value="campo">Trabajo en campo</option>
+                                <option value="gimnasio">Entrenamiento en gimnasio</option>
+                                <option value="domicilio">Entrenamiento a domicilio</option>
+                                <option value="planificacion">Planificación y seguimiento</option>
+                                <option value="recuperacion">Recuperación post-partido</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Fecha *</label>
+                            <input type="date" id="resFecha" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;" />
+                        </div>
+                        <div>
+                            <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Disponibilidad</label>
+                            <select id="resDisponibilidad" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;">
+                                <option value="flexible">Flexible</option>
+                                <option value="mananas">Mañanas (9:00-14:00)</option>
+                                <option value="tardes">Tardes (16:00-20:00)</option>
+                                <option value="fines-de-semana">Fines de semana</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Estado</label>
+                        <select id="resEstado" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;">
+                            <option value="pendiente">Pendiente</option>
+                            <option value="confirmada">Confirmada</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom:16px;">
+                        <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Notas</label>
+                        <textarea id="resMensaje" placeholder="Notas adicionales..." style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem; min-height:80px; resize:vertical;"></textarea>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button onclick="guardarReservaManual()" class="btn-confirmar" style="flex:1;">✅ Guardar</button>
+                        <button onclick="ocultarFormReserva()" class="btn-cancelar" style="flex:1;">❌ Cancelar</button>
+                    </div>
+                </div>
+
+                <div class="filtros-y-accion">
+                    <div class="panel-filtros" id="filtrosReservas">
+                        <button class="filtro-btn activo" data-filtro="todas">Todas</button>
+                        <button class="filtro-btn" data-filtro="pendiente">Pendientes</button>
+                        <button class="filtro-btn" data-filtro="confirmada">Confirmadas</button>
+                        <button class="filtro-btn" data-filtro="cancelada">Canceladas</button>
+                    </div>
+                    <button onclick="mostrarFormReserva()" class="btn-confirmar" style="padding:10px 20px; white-space:nowrap;">➕ Añadir reserva</button>
+                </div>
+                <div id="loadingPanel" class="loading-panel">
+                    <div class="spinner"></div>
+                    <p>Cargando reservas...</p>
+                </div>
+                <div id="sinReservas" class="sin-reservas" style="display:none;">
+                    <p>No hay reservas que mostrar.</p>
+                </div>
+                <div id="listaReservas" class="reservas-grid" style="display:none;"></div>
+            </div>
+
+
+
+            <!-- SECCIÓN CLIENTES -->
+            <div id="seccionClientes" style="display:none;">
+                <div id="formClienteContainer" style="display:none; background:#111; border:1px solid #333; border-radius:12px; padding:24px; max-width:500px; margin:0 auto 24px;">
+                    <h3 style="color:var(--gold); margin-bottom:16px;">Nuevo cliente</h3>
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <label style="color:var(--gold); font-size:0.85rem; font-weight:600;">Nombre *</label>
+                        <input type="text" id="clienteNombre" placeholder="Nombre completo" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem; margin-top:6px;" />
+                    </div>
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <label style="color:var(--gold); font-size:0.85rem; font-weight:600;">Email</label>
+                        <input type="text" id="clienteEmail" placeholder="email@gmail.com" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem; margin-top:6px;" />
+                    </div>
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <label style="color:var(--gold); font-size:0.85rem; font-weight:600;">Teléfono *</label>
+                        <input type="tel" id="clienteTelefono" placeholder="+34 600 000 000" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem; margin-top:6px;" />
+                    </div>
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label style="color:var(--gold); font-size:0.85rem; font-weight:600;">Nivel inicial</label>
+                        <div style="display:flex; gap:4px; margin-top:8px; flex-wrap:wrap;">
+                            <button onclick="seleccionarNivelNuevo(1)" id="nivelBtn1" class="btn-nivel" style="padding:6px 10px;">⭐</button>
+                            <button onclick="seleccionarNivelNuevo(2)" id="nivelBtn2" class="btn-nivel" style="padding:6px 10px;">⭐⭐</button>
+                            <button onclick="seleccionarNivelNuevo(3)" id="nivelBtn3" class="btn-nivel" style="padding:6px 10px;">⭐⭐⭐</button>
+                            <button onclick="seleccionarNivelNuevo(4)" id="nivelBtn4" class="btn-nivel" style="padding:6px 10px;">⭐⭐⭐⭐</button>
+                            <button onclick="seleccionarNivelNuevo(5)" id="nivelBtn5" class="btn-nivel" style="padding:6px 10px;">⭐⭐⭐⭐⭐</button>
+                        </div>
+                        <input type="hidden" id="clienteNivel" value="1" />
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button onclick="guardarClienteManual()" class="btn-confirmar" style="flex:1;">✅ Guardar</button>
+                        <button onclick="ocultarFormCliente()" class="btn-cancelar" style="flex:1;">❌ Cancelar</button>
+                    </div>
+                </div>
+
+                <div class="filtros-y-accion" style="margin-bottom:20px;">
+                    <select id="filtroNivelSelect" style="background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 16px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;">
+                        <option value="todos">Todos los niveles</option>
+                        <option value="1">⭐ Nivel 1</option>
+                        <option value="2">⭐⭐ Nivel 2</option>
+                        <option value="3">⭐⭐⭐ Nivel 3</option>
+                        <option value="4">⭐⭐⭐⭐ Nivel 4</option>
+                        <option value="5">⭐⭐⭐⭐⭐ Nivel 5</option>
+                    </select>
+                    <button onclick="mostrarFormCliente()" class="btn-confirmar" style="padding:10px 20px; white-space:nowrap;">➕ Añadir cliente</button>
+                </div>
+                <div id="loadingClientes" class="loading-panel">
+                    <div class="spinner"></div>
+                    <p>Cargando clientes...</p>
+                </div>
+                <div id="listaClientes" class="clientes-grid" style="display:none;"></div>
+                <div id="sinClientes" class="sin-reservas" style="display:none;">
+                    <p>No hay clientes registrados aún.</p>
+                </div>
+            </div>
+
+
+
+            <!-- SECCIÓN RESEÑAS -->
+            <div id="seccionResenas" style="display:none;">
+                <div id="loadingResenas" class="loading-panel">
+                    <div class="spinner"></div>
+                    <p>Cargando reseñas...</p>
+                </div>
+                <div id="listaResenasPanel" class="reservas-grid" style="display:none;"></div>
+                <div id="sinResenas" class="sin-reservas" style="display:none;">
+                    <p>No hay reseñas pendientes.</p>
+                </div>
+            </div>
+
+
+
+
+
+            <!-- MODAL EDITAR CLIENTE -->
+            <div id="modalEditarCliente" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center;">
+                <div style="background:#111; border:1px solid #333; border-radius:16px; padding:32px; width:90%; max-width:440px;">
+                    <h3 style="color:var(--gold); margin-bottom:20px;">✏️ Editar cliente</h3>
+                    <div style="margin-bottom:12px;">
+                        <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Nombre</label>
+                        <input type="text" id="editNombre" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;" />
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Email</label>
+                        <input type="text" id="editEmail" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;" />
+                    </div>
+                    <div style="margin-bottom:20px;">
+                        <label style="color:var(--gold); font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">Teléfono</label>
+                        <input type="tel" id="editTelefono" style="width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:10px 14px; color:#f5f5f5; font-family:Poppins,sans-serif; font-size:0.9rem;" />
+                    </div>
+                    <input type="hidden" id="editClienteId" />
+                    <div style="display:flex; gap:10px;">
+                        <button onclick="guardarEdicionCliente()" class="btn-confirmar" style="flex:1;">✅ Guardar</button>
+                        <button onclick="cerrarModalEditar()" class="btn-cancelar" style="flex:1;">❌ Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+</section>
+
+<script src="script.js"></script>
+<script type="module">
+    import { auth, db } from './firebase-config.js';
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { collection, onSnapshot, doc, updateDoc, orderBy, query, setDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    let todasLasReservas = [];
+    let todosLosClientes = [];
+    let filtroActual = 'todas';
+    let nivelActual = 'todos';
+    let nivelNuevoCliente = 1;
+
+    onAuthStateChanged(auth, (user) => {
+        if (!user) { window.location.href = 'login.html'; return; }
+        document.getElementById('userEmail').textContent = user.email;
+        cargarReservas();
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+        await signOut(auth);
+        window.location.href = 'login.html';
+    });
+
+    function navegarTab(tab) {
+        // Sincronizar tab-btn (móvil) y sidebar-btn (PC)
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
+        document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('activo'));
+        document.querySelectorAll('.tab-btn[data-tab="' + tab + '"]').forEach(b => b.classList.add('activo'));
+        document.querySelectorAll('.sidebar-btn[data-tab="' + tab + '"]').forEach(b => b.classList.add('activo'));
+
+        if (tab === 'reservas') {
+            document.getElementById('seccionReservas').style.display = 'block';
+            document.getElementById('seccionClientes').style.display = 'none';
+            document.getElementById('seccionResenas').style.display = 'none';
+        } else if (tab === 'clientes') {
+            document.getElementById('seccionReservas').style.display = 'none';
+            document.getElementById('seccionClientes').style.display = 'block';
+            document.getElementById('seccionResenas').style.display = 'none';
+            cargarClientes();
+        } else if (tab === 'resenas') {
+            document.getElementById('seccionReservas').style.display = 'none';
+            document.getElementById('seccionClientes').style.display = 'none';
+            document.getElementById('seccionResenas').style.display = 'block';
+            cargarResenas();
+        }
+    }
+
+    document.querySelectorAll('.tab-btn, .sidebar-btn').forEach(btn => {
+        btn.addEventListener('click', () => navegarTab(btn.dataset.tab));
+    });
+
+    function cargarReservas() {
+        const q = query(collection(db, 'reservas'), orderBy('creadoEn', 'desc'));
+        onSnapshot(q, (snapshot) => {
+            todasLasReservas = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            actualizarEstadisticas();
+            renderReservas();
+            document.getElementById('loadingPanel').style.display = 'none';
+        });
+    }
+
+    function actualizarEstadisticas() {
+        document.getElementById('totalReservas').textContent = todasLasReservas.length;
+        document.getElementById('totalPendientes').textContent = todasLasReservas.filter(r => r.estado === 'pendiente').length;
+        document.getElementById('totalConfirmadas').textContent = todasLasReservas.filter(r => r.estado === 'confirmada').length;
+        document.getElementById('totalCanceladas').textContent = todasLasReservas.filter(r => r.estado === 'cancelada').length;
+    }
+
+    function renderReservas() {
+        const lista = document.getElementById('listaReservas');
+        const sinReservas = document.getElementById('sinReservas');
+        const filtradas = filtroActual === 'todas' ? todasLasReservas : todasLasReservas.filter(r => r.estado === filtroActual);
+        if (filtradas.length === 0) {
+            lista.style.display = 'none';
+            sinReservas.style.display = 'block';
+            return;
+        }
+        sinReservas.style.display = 'none';
+        lista.style.display = 'grid';
+        lista.innerHTML = filtradas.map(reserva => `
+            <div class="reserva-card estado-${reserva.estado}">
+                <div class="reserva-header">
+                    <span class="reserva-nombre">${reserva.nombre}</span>
+                    <span class="badge-estado ${reserva.estado}">${reserva.estado}</span>
+                </div>
+                <div class="reserva-info">
+                    <p>📧 ${reserva.email || '-'}</p>
+                    <p>📞 ${reserva.telefono}</p>
+                    <p>🏋️ ${formatServicio(reserva.servicio)}</p>
+                    <p>📅 ${reserva.fecha} — Disponibilidad: ${reserva.disponibilidad || '-'}</p>
+                    ${reserva.mensaje ? `<p>💬 "${reserva.mensaje}"</p>` : ''}
+                </div>
+                <div class="reserva-acciones">
+                    ${reserva.estado !== 'confirmada' ? `<button onclick="cambiarEstado('${reserva.id}', 'confirmada', '${reserva.nombre}')" class="btn-confirmar">✅ Confirmar</button>` : ''}
+                    ${reserva.estado !== 'cancelada' ? `<button onclick="cambiarEstado('${reserva.id}', 'cancelada', '${reserva.nombre}')" class="btn-cancelar">❌ Cancelar</button>` : ''}
+                    ${reserva.estado !== 'pendiente' ? `<button onclick="cambiarEstado('${reserva.id}', 'pendiente', '${reserva.nombre}')" class="btn-pendiente">⏳ Pendiente</button>` : ''}
+                </div>
+                <div class="reserva-acciones" style="margin-top:8px;">
+                    <a href="https://wa.me/34${reserva.telefono.replace(/\D/g, '')}" target="_blank" class="btn-whatsapp-panel">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" fill="white"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.472 2.027 7.773L0 32l8.466-2.001A15.934 15.934 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.788-1.858l-.487-.29-5.024 1.187 1.257-4.897-.318-.502A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.878c-.398-.199-2.354-1.162-2.718-1.294-.365-.133-.63-.199-.896.199-.265.398-1.029 1.294-1.261 1.56-.232.265-.464.298-.862.1-.398-.2-1.681-.619-3.202-1.977-1.184-1.056-1.983-2.36-2.215-2.758-.232-.398-.025-.613.174-.811.179-.178.398-.464.597-.696.199-.232.265-.398.398-.664.133-.265.066-.497-.033-.696-.1-.199-.896-2.16-1.228-2.957-.323-.776-.651-.671-.896-.683l-.763-.013c-.265 0-.696.1-1.061.497-.365.398-1.394 1.362-1.394 3.322s1.427 3.853 1.626 4.118c.199.265 2.808 4.287 6.803 6.013.951.411 1.693.656 2.272.84.954.303 1.823.26 2.51.158.765-.114 2.354-.963 2.686-1.893.332-.93.332-1.727.232-1.893-.099-.166-.365-.265-.763-.464z"/></svg>
+                    </a>
+                    <button onclick="eliminarReserva('${reserva.id}', '${reserva.nombre}')" class="btn-eliminar">🗑️</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('filtrosReservas').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filtro-btn');
+        if (!btn) return;
+        document.querySelectorAll('#filtrosReservas .filtro-btn').forEach(b => b.classList.remove('activo'));
+        btn.classList.add('activo');
+        filtroActual = btn.dataset.filtro;
+        renderReservas();
+    });
+
+    window.cambiarEstado = async (id, nuevoEstado, nombre) => {
+        const mensajes = {
+            confirmada: `¿Confirmar la reserva de ${nombre}?`,
+            cancelada: `¿Cancelar la reserva de ${nombre}?`,
+            pendiente: `¿Marcar como pendiente la reserva de ${nombre}?`
+        };
+        if (!confirm(mensajes[nuevoEstado])) return;
+        try {
+            await updateDoc(doc(db, 'reservas', id), { estado: nuevoEstado });
+            if (nuevoEstado === 'confirmada') {
+                const reserva = todasLasReservas.find(r => r.id === id);
+                if (reserva) {
+                    const { setDoc: setDocFn, doc: firestoreDoc, getDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+                    const clienteId = (reserva.email || reserva.telefono).replace(/[^a-zA-Z0-9]/g, '_');
+                    const clienteRef = firestoreDoc(db, 'clientes', clienteId);
+                    const clienteDoc = await getDoc(clienteRef);
+                    await setDocFn(clienteRef, {
+                        nombre: reserva.nombre,
+                        email: reserva.email || '',
+                        telefono: reserva.telefono,
+                        totalSesiones: (clienteDoc.data()?.totalSesiones || 0) + 1,
+                        nivel: clienteDoc.data()?.nivel || 1
+                    }, { merge: true });
+                }
+            }
+        } catch (error) { alert('Error al actualizar la reserva.'); }
+    };
+
+    window.eliminarReserva = async (id, nombre) => {
+        if (!confirm(`¿Eliminar definitivamente la reserva de ${nombre}? Esta acción no se puede deshacer.`)) return;
+        try {
+            const { deleteDoc, doc: firestoreDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+            const reserva = todasLasReservas.find(r => r.id === id);
+            await deleteDoc(firestoreDoc(db, 'reservas', id));
+        } catch (error) { alert('Error al eliminar la reserva.'); }
+    };
+
+    // RESERVA MANUAL
+    window.mostrarFormReserva = () => {
+        document.getElementById('formReservaContainer').style.display = 'block';
+        const hoy = new Date().toISOString().split('T')[0];
+        document.getElementById('resFecha').min = hoy;
+        document.getElementById('resFecha').value = hoy;
+    };
+
+    window.ocultarFormReserva = () => {
+        document.getElementById('formReservaContainer').style.display = 'none';
+        document.getElementById('resNombre').value = '';
+        document.getElementById('resTelefono').value = '';
+        document.getElementById('resEmail').value = '';
+        document.getElementById('resMensaje').value = '';
+    };
+
+    window.guardarReservaManual = async () => {
+        const nombre = document.getElementById('resNombre').value.trim();
+        const telefono = document.getElementById('resTelefono').value.trim();
+        const email = document.getElementById('resEmail').value.trim();
+        const servicio = document.getElementById('resServicio').value;
+        const fecha = document.getElementById('resFecha').value;
+        const disponibilidad = document.getElementById('resDisponibilidad').value;
+        const estado = document.getElementById('resEstado').value;
+        const mensaje = document.getElementById('resMensaje').value.trim();
+
+        if (!nombre || !telefono || !servicio || !fecha) {
+            alert('Por favor rellena los campos obligatorios: nombre, teléfono, servicio y fecha.');
+            return;
+        }
+
+        try {
+            await addDoc(collection(db, 'reservas'), {
+                nombre, email, telefono, servicio, fecha, disponibilidad,
+                estado, mensaje, creadoEn: serverTimestamp()
+            });
+            ocultarFormReserva();
+            alert(`Reserva de ${nombre} añadida correctamente.`);
+        } catch (error) { alert('Error al guardar la reserva.'); }
+    };
+
+    function cargarClientes() {
+        const q = query(collection(db, 'clientes'), orderBy('nombre', 'asc'));
+        onSnapshot(q, (snapshot) => {
+            todosLosClientes = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            document.getElementById('loadingClientes').style.display = 'none';
+            renderClientes();
+        });
+    }
+
+    function renderClientes() {
+        const lista = document.getElementById('listaClientes');
+        const sinClientes = document.getElementById('sinClientes');
+        const filtrados = nivelActual === 'todos' ? todosLosClientes : todosLosClientes.filter(c => c.nivel === parseInt(nivelActual));
+        if (filtrados.length === 0) {
+            lista.style.display = 'none';
+            sinClientes.style.display = 'block';
+            return;
+        }
+        sinClientes.style.display = 'none';
+        lista.style.display = 'grid';
+        lista.innerHTML = filtrados.map(c => `
+            <div class="cliente-card">
+                <div class="cliente-header">
+                    <span class="cliente-nombre">${c.nombre}</span>
+                    <span class="cliente-estrellas">${'⭐'.repeat(c.nivel || 1)}</span>
+                </div>
+                <div class="cliente-info">
+                    <p>📧 ${c.email || '-'}</p>
+                    <p>📞 ${c.telefono}</p>
+                    <p>🏋️ Sesiones: ${c.totalSesiones || 0}</p>
+                </div>
+                <div class="nivel-selector">
+                    <label>Nivel:</label>
+                    ${[1,2,3,4,5].map(n => `
+                        <button onclick="cambiarNivel('${c.id}', ${n})" class="btn-nivel ${c.nivel === n ? 'activo' : ''}">
+                            ${'⭐'.repeat(n)}
+                        </button>
+                    `).join('')}
+                </div>
+               <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
+                <a href="https://wa.me/34${c.telefono.replace(/\D/g, '')}" target="_blank" class="btn-whatsapp-panel" style="margin-top:10px; display:inline-flex;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" fill="white"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.472 2.027 7.773L0 32l8.466-2.001A15.934 15.934 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.788-1.858l-.487-.29-5.024 1.187 1.257-4.897-.318-.502A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.878c-.398-.199-2.354-1.162-2.718-1.294-.365-.133-.63-.199-.896.199-.265.398-1.029 1.294-1.261 1.56-.232.265-.464.298-.862.1-.398-.2-1.681-.619-3.202-1.977-1.184-1.056-1.983-2.36-2.215-2.758-.232-.398-.025-.613.174-.811.179-.178.398-.464.597-.696.199-.232.265-.398.398-.664.133-.265.066-.497-.033-.696-.1-.199-.896-2.16-1.228-2.957-.323-.776-.651-.671-.896-.683l-.763-.013c-.265 0-.696.1-1.061.497-.365.398-1.394 1.362-1.394 3.322s1.427 3.853 1.626 4.118c.199.265 2.808 4.287 6.803 6.013.951.411 1.693.656 2.272.84.954.303 1.823.26 2.51.158.765-.114 2.354-.963 2.686-1.893.332-.93.332-1.727.232-1.893-.099-.166-.365-.265-.763-.464z"/></svg>
+                </a>
+                <button onclick="eliminarCliente('${c.id}', '${c.nombre}')" class="btn-eliminar" style="margin-top:10px;">🗑️</button>
+                <button onclick="editarCliente('${c.id}', '${c.nombre}', '${c.email || ''}', '${c.telefono}')" class="btn-pendiente" style="margin-top:10px;">✏️</button>
+            </div>
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('filtroNivelSelect').addEventListener('change', (e) => {
+        nivelActual = e.target.value;
+        renderClientes();
+    });
+
+    window.cambiarNivel = async (id, nivel) => {
+        try { await updateDoc(doc(db, 'clientes', id), { nivel }); }
+        catch (error) { alert('Error al actualizar el nivel.'); }
+    };
+
+    window.eliminarCliente = async (id, nombre) => {
+        if (!confirm(`¿Eliminar a ${nombre} de la lista de clientes?`)) return;
+        try {
+            const { deleteDoc, doc: firestoreDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+            await deleteDoc(firestoreDoc(db, 'clientes', id));
+        } catch (error) { alert('Error al eliminar el cliente.'); }
+    };
+
+    window.mostrarFormCliente = () => {
+        document.getElementById('formClienteContainer').style.display = 'block';
+        seleccionarNivelNuevo(1);
+    };
+
+    window.ocultarFormCliente = () => {
+        document.getElementById('formClienteContainer').style.display = 'none';
+        document.getElementById('clienteNombre').value = '';
+        document.getElementById('clienteEmail').value = '';
+        document.getElementById('clienteTelefono').value = '';
+    };
+
+    window.seleccionarNivelNuevo = (n) => {
+        nivelNuevoCliente = n;
+        document.getElementById('clienteNivel').value = n;
+        [1,2,3,4,5].forEach(i => {
+            const btn = document.getElementById(`nivelBtn${i}`);
+            if (btn) btn.classList.toggle('activo', i === n);
+        });
+    };
+
+    window.guardarClienteManual = async () => {
+        const nombre = document.getElementById('clienteNombre').value.trim();
+        const email = document.getElementById('clienteEmail').value.trim();
+        const telefono = document.getElementById('clienteTelefono').value.trim();
+        const nivel = nivelNuevoCliente;
+
+        if (!nombre || !telefono) {
+            alert('Por favor rellena nombre y teléfono.');
+            return;
+        }
+
+        try {
+            const { doc: firestoreDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+            const clienteId = (email || telefono).replace(/[^a-zA-Z0-9]/g, '_');
+            await setDoc(firestoreDoc(db, 'clientes', clienteId), {
+                nombre, email, telefono, nivel, totalSesiones: 0
+            }, { merge: true });
+            ocultarFormCliente();
+            alert(`Cliente ${nombre} añadido correctamente.`);
+        } catch (error) { alert('Error al guardar el cliente.'); }
+    };
+
+    function formatServicio(servicio) {
+        const servicios = {
+            campo: 'Trabajo en campo', gimnasio: 'Entrenamiento en gimnasio',
+            domicilio: 'Entrenamiento a domicilio', planificacion: 'Planificación y seguimiento',
+            recuperacion: 'Recuperación post-partido'
+        };
+        return servicios[servicio] || servicio;
+    }
+
+    function cargarResenas() {
+        const q = query(collection(db, 'resenas'), orderBy('creadoEn', 'desc'));
+        onSnapshot(q, (snapshot) => {
+            const resenas = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            document.getElementById('loadingResenas').style.display = 'none';
+            const lista = document.getElementById('listaResenasPanel');
+            const sinResenas = document.getElementById('sinResenas');
+            if (resenas.length === 0) {
+                lista.style.display = 'none';
+                sinResenas.style.display = 'block';
+                return;
+            }
+            sinResenas.style.display = 'none';
+            lista.style.display = 'grid';
+            lista.innerHTML = resenas.map(r => `
+                <div class="reserva-card estado-${r.estado}">
+                    <div class="reserva-header">
+                        <span class="reserva-nombre">${r.nombre}</span>
+                        <span class="badge-estado ${r.estado}">${r.estado}</span>
+                    </div>
+                    <div class="reserva-info">
+                        <p>${'⭐'.repeat(r.estrellas)}</p>
+                        <p>💬 "${r.texto}"</p>
+                    </div>
+                    <div class="reserva-acciones">
+                        ${r.estado !== 'aprobada' ? `<button onclick="aprobarResena('${r.id}')" class="btn-confirmar">✅ Aprobar</button>` : ''}
+                        ${r.estado !== 'rechazada' ? `<button onclick="rechazarResena('${r.id}')" class="btn-cancelar">❌ Rechazar</button>` : ''}
+                        <button onclick="eliminarResena('${r.id}')" class="btn-eliminar">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        });
+    }
+
+    window.aprobarResena = async (id) => {
+        if (!confirm('¿Aprobar esta reseña? Aparecerá en la web.')) return;
+        try { await updateDoc(doc(db, 'resenas', id), { estado: 'aprobada' }); }
+        catch (error) { alert('Error al aprobar la reseña.'); }
+    };
+
+    window.rechazarResena = async (id) => {
+        if (!confirm('¿Rechazar esta reseña?')) return;
+        try { await updateDoc(doc(db, 'resenas', id), { estado: 'rechazada' }); }
+        catch (error) { alert('Error al rechazar la reseña.'); }
+    };
+
+    window.eliminarResena = async (id) => {
+        if (!confirm('¿Eliminar esta reseña definitivamente?')) return;
+        try {
+            const { deleteDoc, doc: firestoreDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+            await deleteDoc(firestoreDoc(db, 'resenas', id));
+        } catch (error) { alert('Error al eliminar la reseña.'); }
+    };
+window.editarCliente = (id, nombre, email, telefono) => {
+    document.getElementById('editClienteId').value = id;
+    document.getElementById('editNombre').value = nombre;
+    document.getElementById('editEmail').value = email;
+    document.getElementById('editTelefono').value = telefono;
+    const modal = document.getElementById('modalEditarCliente');
+    modal.style.display = 'flex';
+};
+
+window.cerrarModalEditar = () => {
+    document.getElementById('modalEditarCliente').style.display = 'none';
+};
+
+window.guardarEdicionCliente = async () => {
+    const id = document.getElementById('editClienteId').value;
+    const nombre = document.getElementById('editNombre').value.trim();
+    const email = document.getElementById('editEmail').value.trim();
+    const telefono = document.getElementById('editTelefono').value.trim();
+    if (!nombre || !telefono) { alert('Nombre y teléfono son obligatorios.'); return; }
+    try {
+        await updateDoc(doc(db, 'clientes', id), { nombre, email, telefono });
+        cerrarModalEditar();
+    } catch (error) { alert('Error al guardar los cambios.'); }
+};
+
+</script>
+
+</body>
+</html>

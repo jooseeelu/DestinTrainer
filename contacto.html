@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contacto - Destin Trainer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body class="interior page-contacto">
+
+<header id="main-header">
+    <div class="header-inner">
+        <a href="index.html" class="logo-link">
+            <img src="img/logo.png" class="logo-header" alt="Destin Trainer">
+        </a>
+        <button class="hamburger" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav">
+            <a href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="reservas.html">Reservar</a>
+            <a href="tienda.html">Tienda</a>
+            <a href="contacto.html" class="activo">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<section class="contacto-section reveal" id="contacto">
+    <h1>CONTACTO</h1>
+    <div class="contacto-grid">
+        <div class="contacto-card reveal">
+            <h2>Habla con Destin</h2>
+            <div class="contacto-cta">
+                <a class="btn-whatsapp" href="https://wa.me/34625609152" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn-outline" href="https://mail.google.com/mail/?view=cm&to=joseluisyupanqui2001@gmail.com" target="_blank">Email</a>            </div>
+<!--            <p style="color:#aaa; font-size:0.85rem; margin-top:10px;">📧 destintrainer@email.com</p>-->
+            <p class="contacto-mini">Horario: <strong>L–V</strong> 10:00–20:00</p>
+        </div>
+        <div class="contacto-card reveal">
+            <h2>Formulario</h2>
+            <form class="contacto-form" action="#" method="post" id="form" onsubmit="return false;">
+                <label for="nombre">Nombre completo *</label>
+                <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required />
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="tuemail@gmail.com" />
+                <label for="telefono">Teléfono *</label>
+                <input id="telefono" name="telefono" type="tel" placeholder="+34 600 000 000" required />
+                <label for="mensaje">Mensaje *</label>
+                <textarea id="mensaje" name="mensaje" maxlength="350" placeholder="Cuéntame qué necesitas..." required></textarea>
+                <div class="form-actions">
+                    <button class="btn-enviar" type="submit">Enviar</button>
+                    <span class="mini-hint">Máx. 350 caracteres</span>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <footer class="footer-main">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="img/logo.png" alt="Destin Trainer" class="footer-logo">
+                <p>Entrenamiento personal de élite en Madrid</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="reservas.html">Reservar</a>
+                <a href="tienda.html">Tienda</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+            <div class="footer-social">
+                <h4>Social Media</h4>
+                <a href="https://instagram.com/destin.trainer" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Instagram
+                </a>
+                <a href="https://tiktok.com/@destin.trainer" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                    TikTok
+                </a>
+                <a href="https://wa.me/34625609152" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.472 2.027 7.773L0 32l8.466-2.001A15.934 15.934 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.788-1.858l-.487-.29-5.024 1.187 1.257-4.897-.318-.502A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.878c-.398-.199-2.354-1.162-2.718-1.294-.365-.133-.63-.199-.896.199-.265.398-1.029 1.294-1.261 1.56-.232.265-.464.298-.862.1-.398-.2-1.681-.619-3.202-1.977-1.184-1.056-1.983-2.36-2.215-2.758-.232-.398-.025-.613.174-.811.179-.178.398-.464.597-.696.199-.232.265-.398.398-.664.133-.265.066-.497-.033-.696-.1-.199-.896-2.16-1.228-2.957-.323-.776-.651-.671-.896-.683l-.763-.013c-.265 0-.696.1-1.061.497-.365.398-1.394 1.362-1.394 3.322s1.427 3.853 1.626 4.118c.199.265 2.808 4.287 6.803 6.013.951.411 1.693.656 2.272.84.954.303 1.823.26 2.51.158.765-.114 2.354-.963 2.686-1.893.332-.93.332-1.727.232-1.893-.099-.166-.365-.265-.763-.464z"/></svg>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Destin Trainer · <a href="privacidad.html">Política de privacidad</a></p>
+        </div>
+    </footer>
+</footer>
+
+<a href="https://wa.me/34625609152?text=Hola%20quiero%20informaci%C3%B3n%20sobre%20entrenamientos" class="whatsapp" aria-label="Contactar por WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" fill="white">
+        <path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.472 2.027 7.773L0 32l8.466-2.001A15.934 15.934 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.788-1.858l-.487-.29-5.024 1.187 1.257-4.897-.318-.502A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.878c-.398-.199-2.354-1.162-2.718-1.294-.365-.133-.63-.199-.896.199-.265.398-1.029 1.294-1.261 1.56-.232.265-.464.298-.862.1-.398-.2-1.681-.619-3.202-1.977-1.184-1.056-1.983-2.36-2.215-2.758-.232-.398-.025-.613.174-.811.179-.178.398-.464.597-.696.199-.232.265-.398.398-.664.133-.265.066-.497-.033-.696-.1-.199-.896-2.16-1.228-2.957-.323-.776-.651-.671-.896-.683l-.763-.013c-.265 0-.696.1-1.061.497-.365.398-1.394 1.362-1.394 3.322s1.427 3.853 1.626 4.118c.199.265 2.808 4.287 6.803 6.013.951.411 1.693.656 2.272.84.954.303 1.823.26 2.51.158.765-.114 2.354-.963 2.686-1.893.332-.93.332-1.727.232-1.893-.099-.166-.365-.265-.763-.464z"/>
+    </svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAyrJT07zEYZM5LpTGGqzgHjAUabiNfc_Y",
+        authDomain: "destintrainer.firebaseapp.com",
+        projectId: "destintrainer",
+        storageBucket: "destintrainer.firebasestorage.app",
+        messagingSenderId: "1053541230168",
+        appId: "1:1053541230168:web:3453a2d37c39713a328c2d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db  = getFirestore(app);
+
+    emailjs.init({ publicKey: "CNM7o2tyk_-KRyFwS", blockHeadless: false });
+
+    document.getElementById("form").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const btn      = document.querySelector(".btn-enviar");
+        const nombre   = document.getElementById("nombre").value.trim();
+        const email    = document.getElementById("email").value.trim();
+        const telefono = document.getElementById("telefono").value.trim();
+        const msg      = document.getElementById("mensaje").value.trim();
+
+        btn.textContent = "Enviando...";
+        btn.disabled = true;
+
+        try {
+            await emailjs.send("service_xq9ymby", "template_935gau7", {
+                name:      nombre,
+                from_name: nombre,
+                email:     email,
+                telefono:  telefono,
+                message:   msg
+            });
+
+            await addDoc(collection(db, "notificaciones"), {
+                tipo:     "contacto",
+                texto:    `Mensaje de contacto de ${nombre}. Revisa tu correo.`,
+                leida:    false,
+                creadoEn: serverTimestamp()
+            });
+
+            btn.textContent = "¡Enviado!";
+            document.getElementById("form").reset();
+            setTimeout(() => { btn.textContent = "Enviar"; btn.disabled = false; }, 3000);
+
+        } catch (err) {
+            console.error("Error contacto:", err);
+            btn.textContent = "Error, intentalo de nuevo";
+            btn.disabled = false;
+        }
+    });
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>
